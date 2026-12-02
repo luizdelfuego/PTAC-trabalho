@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { checkAvailability, logExecutionOrder } from "@/lib/availability";
+import { checkAvailability, logExecutionOrder } from "@/lib/available";
 import { emit } from "@/lib/eventBus";
 
 const coverColors = {
@@ -20,7 +20,7 @@ export default function BookCard({ book, emprestado, onEmprestar }) {
   async function consultar() {
     logExecutionOrder();
     setConsulta({ status: "loading", disponivel: null });
-    const disponivel = await checkAvailability(book);
+    const disponivel = await checkAvailability(book, emprestado);
     setConsulta({ status: "done", disponivel });
     emit({
       type: "consulta",
@@ -51,7 +51,10 @@ export default function BookCard({ book, emprestado, onEmprestar }) {
       </CardHeader>
 
       <CardFooter className="flex-col items-stretch gap-2">
-        <Button onClick={() => onEmprestar(book)} disabled={!available || emprestado}>
+        <Button
+          onClick={() => onEmprestar(book)}
+          disabled={!available || emprestado || consulta.status === "loading"}
+        >
           {rotuloEmprestar}
         </Button>
         <Button variant="ghost" size="sm" onClick={consultar} disabled={consulta.status === "loading"}>

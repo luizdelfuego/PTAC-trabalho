@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { books, genres } from "@/data/books";
+import { books, genres } from "@/data/Books";
 import { emit } from "@/lib/eventBus";
 import Header from "@/components/Header";
 import FilterBar from "@/components/FilterBar";
@@ -69,7 +69,9 @@ export default function App() {
             >
               {painelAberto ? "Ocultar atividade" : "Mostrar atividade"}
             </Button>
-            {painelAberto && <ActivityPanel />}
+            <div hidden={!painelAberto}>
+              <ActivityPanel />
+            </div>
           </aside>
         </div>
       </main>

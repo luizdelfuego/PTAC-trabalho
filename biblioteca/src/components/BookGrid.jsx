@@ -9,7 +9,7 @@ export default function BookGrid({ books, generoAtivo, emprestimos, onEmprestar 
   }
 
   return (
-    <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+    <div className="grid grid-cols-1 content-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {visiveis.map((book) => (
         <BookCard
           key={book.id}
@@ -18,6 +18,6 @@ export default function BookGrid({ books, generoAtivo, emprestimos, onEmprestar 
           onEmprestar={onEmprestar}
         />
       ))}
-    </section>
+    </div>
   );
 }
