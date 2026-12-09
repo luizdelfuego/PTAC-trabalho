@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button"
 
 export default function Header({ totalEmprestimos, tema, onAlternarTema }) {
   return (
@@ -19,6 +19,4 @@ export default function Header({ totalEmprestimos, tema, onAlternarTema }) {
           </Button>
         </div>
       </div>
-    </header>
-  );
-}
+    </header>)}

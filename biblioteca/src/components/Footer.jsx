@@ -8,6 +8,4 @@ export default function Footer() {
           <a href="#" className="hover:text-foreground hover:underline focus:underline focus:outline-none">Contato</a>
         </nav>
       </div>
-    </footer>
-  );
-}
+    </footer> )}
