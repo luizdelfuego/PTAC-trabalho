@@ -144,25 +144,16 @@
     --sidebar-accent: oklch(0.27 0.065 135);
     --sidebar-accent-foreground: oklch(0.93 0.12 125);
     --sidebar-border: oklch(0.36 0.07 135);
-    --sidebar-ring: oklch(0.78 0.22 130);
-}
+    --sidebar-ring: oklch(0.78 0.22 130);}
+
 @layer base {
-    * {
-        @apply border-border outline-ring/50;
-    }
+    * { @apply border-border outline-ring/50}
 
-    body {
-        @apply bg-background text-foreground;
-    }
+body { @apply bg-background text-foreground}
 
-    html {
-        @apply font-sans;
-    }
+html { @apply font-sans}
 
-    button {
-        @apply transition-all duration-200;
-    }
-
-    ::selection {
+button { @apply transition-all duration-200}
+ ::selection {
         background: #142000;
         color: #B8FF00;}}

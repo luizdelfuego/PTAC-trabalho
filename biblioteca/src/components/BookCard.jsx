@@ -26,8 +26,7 @@ export default function BookCard({ book, emprestado, onEmprestar }) {
      message: `Consulta concluída: ${title} (${disponivel ? "disponível" : "indisponível"})`, }) }
 
   const rotuloEmprestar = emprestado ? "Emprestado" : available ? "Emprestar" : "Indisponível"
-
-  return (
+ return (
     <Card className="group transition-shadow hover:shadow-lg">
     <CardContent>
         <div className="overflow-hidden rounded-md">

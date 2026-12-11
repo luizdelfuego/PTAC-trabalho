@@ -5,12 +5,12 @@ export default function LoanPanel({ emprestimos, onDevolver }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Meus empréstimos</CardTitle>
-        <CardDescription>Livros que você está com agora.</CardDescription>
+      <CardTitle>Meus empréstimos</CardTitle>
+      <CardDescription>Livros que você está agora.</CardDescription>
       </CardHeader>
       <CardContent>
         {emprestimos.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Nenhum livro emprestado. Use "Emprestar" em um livro.</p>
+          <p className="text-sm text-muted-foreground">Nenhum livro emprestado. Use "Emprestar" num livro.</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {emprestimos.map(({ id, title, author }) => (
@@ -21,10 +21,6 @@ export default function LoanPanel({ emprestimos, onDevolver }) {
                 </div>
                 <Button variant="outline" size="sm" onClick={() => onDevolver(id)}>
                   Devolver
-                </Button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </CardContent>
-    </Card>)}
+                </Button> </li>))} </ul> )}
+   </CardContent>
+  </Card>)}

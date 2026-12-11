@@ -69,12 +69,19 @@ return (<div className={`${
 
   {painelAberto ? "Ocultar atividade" : "Mostrar atividade"}
   </Button>
-    <div hidden={!painelAberto}>
 
+    <div hidden={!painelAberto}>
+      
       <ActivityPanel />
+
       </div>
+
       </aside>
+
       </div>
+
       </main>
+
       <Footer />
-      </div>)}
+     
+   </div>)}
